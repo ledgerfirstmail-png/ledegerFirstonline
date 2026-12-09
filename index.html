@@ -197,6 +197,116 @@
     border-color:var(--accent); color:var(--accent); transform:translateY(-3px);
   }
 
+  /* TRI-MATION BANNER */
+  .tri-banner {
+    position:relative;
+    margin-top:80px;
+    padding:40px 20px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .tri-banner-inner {
+    position:relative;
+    max-width:900px;
+    margin:0 auto;
+    background:linear-gradient(135deg, rgba(20,20,45,0.9), rgba(10,10,25,0.95));
+    border:1px solid rgba(212,175,55,0.25);
+    border-radius:24px;
+    padding:50px 40px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 60px rgba(212,175,55,0.08), 0 20px 60px rgba(0,0,0,0.4);
+    overflow:hidden;
+  }
+  .tri-banner-inner::before {
+    content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%;
+    background:conic-gradient(from 0deg, transparent 0%, rgba(212,175,55,0.08) 20%, transparent 40%, rgba(0,212,170,0.06) 60%, transparent 80%);
+    animation:triSpin 8s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes triSpin {
+    from { transform:rotate(0deg); }
+    to { transform:rotate(360deg); }
+  }
+  .tri-banner-content {
+    position:relative; z-index:2;
+  }
+  .tri-banner-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(0,212,170,0.12);
+    border:1px solid rgba(0,212,170,0.3);
+    color:var(--accent2);
+    padding:8px 18px;
+    border-radius:999px;
+    font-size:0.8rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:1.5px;
+    margin-bottom:20px;
+    animation:badgePulse 2s ease-in-out infinite;
+  }
+  .tri-banner-badge svg {
+    width:18px; height:18px; fill:var(--accent2);
+    animation:starSpin 3s ease-in-out infinite;
+  }
+  @keyframes starSpin {
+    0%,100% { transform:rotate(0deg) scale(1); }
+    50% { transform:rotate(180deg) scale(1.2); }
+  }
+  @keyframes badgePulse {
+    0%,100% { box-shadow:0 0 0 rgba(0,212,170,0); }
+    50% { box-shadow:0 0 20px rgba(0,212,170,0.2); }
+  }
+  .tri-banner h2 {
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(2rem, 5vw, 3.5rem);
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:-1px;
+    margin-bottom:12px;
+    background:linear-gradient(135deg, #fff 0%, var(--accent) 40%, var(--accent2) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .tri-banner p {
+    color:var(--muted); font-size:1.05rem; max-width:520px;
+    margin:0 auto 28px; line-height:1.6; font-weight:300;
+  }
+  .tri-banner-btn {
+    padding:16px 40px; border-radius:999px;
+    font-family:'Outfit',sans-serif; font-weight:700; font-size:0.95rem;
+    text-decoration:none; letter-spacing:1.5px; text-transform:uppercase;
+    transition:all 0.35s ease; cursor:pointer; border:none;
+    display:inline-block;
+    background:linear-gradient(135deg, var(--accent2), #00b894);
+    color:#000;
+    box-shadow:0 8px 30px rgba(0,212,170,0.3);
+    position:relative; overflow:hidden;
+  }
+  .tri-banner-btn::before {
+    content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition:left 0.6s ease;
+  }
+  .tri-banner-btn:hover {
+    transform:translateY(-3px) scale(1.04);
+    box-shadow:0 12px 40px rgba(0,212,170,0.5);
+  }
+  .tri-banner-btn:hover::before {
+    left:100%;
+  }
+  /* floating 3D shapes behind banner */
+  .tri-shape {
+    position:absolute; border-radius:50%;
+    filter:blur(40px); opacity:0.25; pointer-events:none;
+    animation:floatShape 6s ease-in-out infinite;
+  }
+  .tri-shape.s1 { width:200px; height:200px; background:var(--accent); top:-40px; left:-40px; animation-delay:0s; }
+  .tri-shape.s2 { width:160px; height:160px; background:var(--accent2); bottom:-30px; right:-30px; animation-delay:2s; }
+  .tri-shape.s3 { width:100px; height:100px; background:rgba(212,175,55,0.6); top:50%; left:50%; animation-delay:4s; }
+  @keyframes floatShape {
+    0%,100% { transform:translate(0,0) scale(1); }
+    33% { transform:translate(15px,-20px) scale(1.08); }
+    66% { transform:translate(-10px,15px) scale(0.95); }
+  }
+
   /* SECTIONS */
   section {
     padding:100px 40px; max-width:1400px; margin:0 auto; position:relative;
@@ -532,7 +642,7 @@
     <a href="ios.html">iOS Apps</a>
     <a href="services.html">Services</a>
     <a href="custom-app-development.html">Custom App</a>
-    <a href="call-out-buddy.html">Call Out Buddy</a>
+    <a href="https://lfcallo-627d.onrender.com/services">Tri-Automate</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
     <a href="partner.html">Partner</a>
@@ -557,6 +667,25 @@
       <a href="contact.html" class="btn btn-ghost">Get In Touch</a>
     </div>
   </section>
+
+  <!-- TRI-MATION BANNER -->
+  <div class="tri-banner">
+    <div class="tri-banner-inner">
+      <div class="tri-shape s1"></div>
+      <div class="tri-shape s2"></div>
+      <div class="tri-shape s3"></div>
+      <div class="tri-banner-content">
+        <div class="tri-banner-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          New Service
+        </div>
+        <h2>Tri-Mation</h2>
+        <p># Run the workflows your team already trusts.</p>
+        <p>Pick a service, fill in the form, get a clean result. Every workflow is built and maintained by your administrator inside a private automation server — you never see it, and you cannot change it.</p>
+        <a href="https://lfcallo-627d.onrender.com/services" class="tri-banner-btn">Explore Tri-Mation</a>
+      </div>
+    </div>
+  </div>
 
   <!-- PARALLAX BANNER -->
   <div class="parallax-banner">
